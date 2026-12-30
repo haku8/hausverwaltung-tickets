@@ -1,0 +1,111 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/// Eine Meldung ist der zentrale Vorgang. Status und Kosten werden ausschliesslich
+/// ueber die Server-Regeln in src/lib/domain.ts veraendert.
+model Meldung {
+  id                Int             @id @default(autoincrement())
+  titel             String
+  beschreibung      String
+  kategorie         String
+  dringlichkeit     String          // Kritisch | Hoch | Normal | Gering
+  status            String          // Neu | Geprueft | InArbeit | Erledigt
+  haus              String
+  mieter            String?
+  wohnung           String?
+  erstellungsdatum  DateTime
+  aktualisiertAm    DateTime        @default(now())
+  geschlossenAm     DateTime?
+  oeffnungsgrund    String?         // Pflichtgrund beim Wiederoeffnen
+  kosten            Float?          // Aktuell geschaetzter bzw. beauftragter Betrag in EUR
+  kostenQuelle      String?         // z.B. "Angebot Rohr & Co"
+  auftraggeber      String?         //ausfuehrendes Unternehmen
+  freigabeBetrag    Float?          // Snapshot des zuletzt genehmigten Betrags
+  notfallUebersteuerung Boolean     @default(false)
+  notfallBegruendung String?
+  antwortEntwurf    String?         // Bonus: Entwurf, den ein Mensch freigibt
+  antwortFreigegebenAm DateTime?
+
+  zuordnungen       NachrichtZuordnung[]
+  kommentare        Kommentar[]
+  statusWechsel     StatusWechsel[]
+  freigaben         Freigabe[]
+}
+
+/// Eine Originalnachricht aus dem Posteingang. Sie wird niemals geloescht oder
+/// ueberschrieben; "verarbeitung" beschreibt, was daraus geworden ist.
+model Nachricht {
+  id                   Int                  @id // ID aus nachrichten.json
+  kanal                String
+  eingang              DateTime
+  von                  String
+  betreff              String?
+  originaltext         String
+  verarbeitung         String               // Meldung erstellt | Zugeordnet | Kein Schaden | Manuell zugeordnet
+  zusammenfassung      String?              // Warum so eingeordnet
+  pruefHinweis         String?              // Risiko / Unklarheit fuer den Menschen
+  vorschlagKategorie   String?
+  vorschlagDringlichkeit String?
+  zuordnungen          NachrichtZuordnung[]
+}
+
+/// Verknuepft eine Nachricht mit einer oder mehreren Meldungen (eine Nachricht
+/// kann mehrere Anliegen enthalten, mehrere Nachrichten koennen eine Meldung ergeben).
+model NachrichtZuordnung {
+  id          Int     @id @default(autoincrement())
+  nachrichtId Int
+  meldungId   Int
+  grund       String?
+  nachricht   Nachricht @relation(fields: [nachrichtId], references: [id], onDelete: Cascade)
+  meldung     Meldung   @relation(fields: [meldungId], references: [id], onDelete: Cascade)
+
+  @@unique([nachrichtId, meldungId])
+}
+
+model Kommentar {
+  id          Int      @id @default(autoincrement())
+  text        String
+  autor       String
+  rolle       String   // verwaltung | mieter | system
+  intern      Boolean  @default(false)
+  zeitstempel DateTime @default(now())
+  meldungId   Int
+  meldung     Meldung  @relation(fields: [meldungId], references: [id], onDelete: Cascade)
+}
+
+/// Unveraenderliches Protokoll jedes Statuswechsels (auch System-Import)
+model StatusWechsel {
+  id          Int      @id @default(autoincrement())
+  von         String?
+  nach        String
+  autor       String
+  rolle       String
+  grund       String?
+  zeitstempel DateTime @default(now())
+  meldungId   Int
+  meldung     Meldung  @relation(fields: [meldungId], references: [id], onDelete: Cascade)
+}
+
+model Freigabe {
+  id            Int       @id @default(autoincrement())
+  betrag        Float
+  eigentuemer   String
+  ergebnis      String    // Ausstehend | Genehmigt | Abgelehnt | NichtErreichbar
+  angefragtAm   DateTime  @default(now())
+  entschiedenAm DateTime?
+  nachweis      String?
+  meldungId     Int
+  meldung       Meldung   @relation(fields: [meldungId], references: [id], onDelete: Cascade)
+}
+
+model Eigentuemer {
+  haus    String @id
+  name    String
+  kontakt String
+}
