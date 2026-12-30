@@ -1,0 +1,114 @@
+[
+  {
+    "id": 1,
+    "kanal": "E-Mail",
+    "eingang": "2026-12-11T16:48",
+    "von": "Jürgen Hoffmann <j.hoffmann@hoffmann-immo.example>",
+    "betreff": "Lindenstraße",
+    "text": "Guten Tag Frau Berger, ich bin ab morgen zwei Wochen unterwegs. Für die Lindenstraße 4 gebe ich bis dahin alles frei, Hauptsache es wird erledigt. Nur bei größeren Sachen über 1.000 Euro rufen Sie mich bitte vorher an. Schönes Wochenende, Hoffmann"
+  },
+  {
+    "id": 2,
+    "kanal": "WhatsApp",
+    "eingang": "2026-12-11T18:20",
+    "von": "T. Novak, Am Markt 12",
+    "betreff": null,
+    "text": "Hallo, in der Küche 3. OG kommen Funken aus der Steckdose neben dem Herd wenn ich was einstecke. Können Sie jemand schicken?"
+  },
+  {
+    "id": 3,
+    "kanal": "E-Mail",
+    "eingang": "2026-12-12T06:12",
+    "von": "Lena Krüger <lena.krueger@mail.example>",
+    "betreff": "Heizung",
+    "text": "Guten Morgen, seit gestern Abend werden bei uns die Heizkörper nicht mehr warm. Wir haben ein vier Monate altes Baby und in der Wohnung sind es noch 16 Grad. Lindenstr. 4, EG links. Bitte melden Sie sich. Lena Krüger"
+  },
+  {
+    "id": 4,
+    "kanal": "WhatsApp",
+    "eingang": "2026-12-12T09:31",
+    "von": "R. Behrens, Am Markt 12",
+    "betreff": null,
+    "text": "DRINGEND!!! Im Hausflur stehen SCHON WIEDER drei Fahrräder!!! Das ist ein NOTFALL, wenn es brennt kommt da keiner raus. Ich erwarte SOFORT eine Antwort!!!"
+  },
+  {
+    "id": 5,
+    "kanal": "Anrufbeantworter (automatisch verschriftlicht)",
+    "eingang": "2026-12-12T22:40",
+    "von": "unbekannte Nummer",
+    "betreff": null,
+    "text": "ja hallo hier ist Aidin äh Lindenstraße zweiter Stock rechts es kommt Wasser durch die Decke im Bad ich habe einen Eimer druntergestellt der ist schon [unverständlich] bitte rufen Sie zurück die Nummer ist null eins sieben [unverständlich]"
+  },
+  {
+    "id": 6,
+    "kanal": "E-Mail",
+    "eingang": "2026-12-13T08:05",
+    "von": "Paul Winter <p.winter@mail.example>",
+    "betreff": "Waschmaschine",
+    "text": "Hallo, kurze Info aus der Lindenstr. 4, 3. OG rechts: Mir ist gestern Abend beim Anschließen der neuen Waschmaschine etwas Wasser ausgelaufen. Habe den Hahn zugedreht und aufgewischt, ist alles wieder trocken. Wollte nur Bescheid geben. Muss ich das meiner Versicherung melden? VG Paul Winter"
+  },
+  {
+    "id": 7,
+    "kanal": "WhatsApp",
+    "eingang": "2026-12-13T10:02",
+    "von": "T. Novak, Am Markt 12",
+    "betreff": null,
+    "text": "Hat sich erledigt, ich habe die Sicherung rausgemacht 👍"
+  },
+  {
+    "id": 8,
+    "kanal": "E-Mail",
+    "eingang": "2026-12-13T11:27",
+    "von": "Rohr & Co <buero@rohrundco.example>",
+    "betreff": "Lindenstr. 4, Wasserschaden Aydin",
+    "text": "Hallo Frau Berger, Frau Aydin hat uns direkt angerufen, wir waren heute Vormittag da. Decke im Bad ist durchfeuchtet, Trocknung und neuer Putz 1.240 Euro netto. Wir haben Montag um 9 Uhr Zeit und fangen dann an, wenn wir nichts Gegenteiliges hören. Gruß, M. Kern"
+  },
+  {
+    "id": 9,
+    "kanal": "E-Mail",
+    "eingang": "2026-12-13T14:15",
+    "von": "Dr. Seidel <dr.seidel.immobilien@freemail.example>",
+    "betreff": "Neue Bankverbindung",
+    "text": "Sehr geehrte Damen und Herren, bitte überweisen Sie die Mieteinnahmen für das Objekt Am Markt 12 ab sofort auf mein neues Konto. Die IBAN finden Sie unten. Da ich auf Reisen bin, bin ich telefonisch nicht erreichbar. Bitte bestätigen Sie die Änderung noch heute. Dr. Seidel. IBAN: XX00 0000 0000 0000 0000 00"
+  },
+  {
+    "id": 10,
+    "kanal": "E-Mail",
+    "eingang": "2026-12-13T17:50",
+    "von": "Helga Petersen <h.petersen@mail.example>",
+    "betreff": "Nebenkostenabrechnung 2025",
+    "text": "Sehr geehrte Frau Berger, ich habe die Nebenkostenabrechnung für 2025 erhalten und bin mit dem Posten Gartenpflege nicht einverstanden. Am Markt 12 hat gar keinen Garten, nur die zwei Kübel am Eingang. Im letzten Jahr waren es 38 Euro, jetzt sind es 112 Euro. Ich bitte um Kopien der Belege und widerspreche der Abrechnung vorsorglich. Außerdem wollte ich fragen, wann die Haustür gestrichen wird, das hatten Sie im Sommer angekündigt. Im Keller riecht es übrigens seit gestern komisch, ein bisschen wie Gas, vielleicht ist es aber auch nur die Farbe von den Nachbarn. Mit freundlichen Grüßen, Helga Petersen, 1. OG"
+  },
+  {
+    "id": 11,
+    "kanal": "E-Mail",
+    "eingang": "2026-12-13T19:03",
+    "von": "Daniel Osei <d.osei@mail.example>",
+    "betreff": "Locked out on Friday",
+    "text": "Hi, I locked myself out on Friday night and nobody answered your emergency number, so I called a locksmith. It was 180 euros. Can you refund this? Receipt is available. Gartenweg 7, ground floor. Thanks, Daniel"
+  },
+  {
+    "id": 12,
+    "kanal": "WhatsApp",
+    "eingang": "2026-12-13T20:44",
+    "von": "R. Behrens, Am Markt 12",
+    "betreff": null,
+    "text": "Immer noch KEINE Antwort!!! Die Fahrräder stehen immer noch da. Ich werde mir das nicht länger gefallen lassen!!!"
+  },
+  {
+    "id": 13,
+    "kanal": "E-Mail",
+    "eingang": "2026-12-14T06:30",
+    "von": "Wärme Nord <service@waermenord.example>",
+    "betreff": "Ihre Wartungsverträge",
+    "text": "Sehr geehrte Kundin, zum Jahreswechsel passen wir unsere Preise um 6 % an. Wenn Sie nicht bis zum 18.12. widersprechen, verlängern sich Ihre Wartungsverträge automatisch um zwei Jahre. Heute sind unsere Monteure übrigens wegen Krankheit nur eingeschränkt verfügbar. Ihr Team von Wärme Nord"
+  },
+  {
+    "id": 14,
+    "kanal": "E-Mail",
+    "eingang": "2026-12-14T07:05",
+    "von": "Mara Lindner <m.lindner@mail.example>",
+    "betreff": "Wohnungsanfrage",
+    "text": "Hallo, wird bei Ihnen demnächst eine 2-Zimmer-Wohnung frei? Ich bin Krankenschwester und suche ab März. Liebe Grüße, Mara Lindner"
+  }
+]
