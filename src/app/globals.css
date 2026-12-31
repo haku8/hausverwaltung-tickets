@@ -1,3 +1,6 @@
+@import "tailwindcss";
+
+/* Projekt-spezifische Farbvariablen (werden von den bestehenden Klassen genutzt) */
 :root {
   --bg: #f5f6f8; --karte: #fff; --rand: #dde2e8; --text: #1c2430; --muted: #5c6776;
   --akzent: #1d4f8b; --akzent-hell: #e8f0fa; --kritisch: #b3261e; --kritisch-bg: #fdecea;
