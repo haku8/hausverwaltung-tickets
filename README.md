@@ -28,7 +28,7 @@ Für einen Produktions-Build: `npm run build && npm start`.
 npm test
 ```
 
-24 Tests in drei Dateien:
+25 Tests in drei Dateien:
 
 | Datei | Was geprüft wird |
 |---|---|

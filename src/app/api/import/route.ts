@@ -3,7 +3,7 @@ import path from "node:path";
 import { NextResponse } from "next/server";
 import { liesSitzung } from "@/lib/session";
 import { importiereNachrichten } from "@/lib/import";
-import { antwortOderFehler, feld, sucheZurueck, verwaltungPflicht } from "@/lib/http";
+import { antwortOderFehler, feld, mitParameter, sucheZurueck, umleitung, verwaltungPflicht } from "@/lib/http";
 import { RegelFehler } from "@/lib/service";
 
 /** Entweder JSON-Array im Body (API) oder Formular mit Text / Dateipfad (UI). */
@@ -15,7 +15,7 @@ export async function POST(request: Request) {
     if (request.headers.get("accept")?.includes("application/json")) {
       return NextResponse.json({ error: (e as Error).message }, { status: 403 });
     }
-    return NextResponse.redirect(new URL("/?fehler=" + encodeURIComponent((e as Error).message), "http://localhost"), { status: 303 });
+    return umleitung(mitParameter("/", "fehler", (e as Error).message));
   }
 
   if (request.headers.get("content-type")?.includes("application/json")) {

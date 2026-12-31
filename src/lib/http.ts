@@ -2,25 +2,39 @@ import { NextResponse } from "next/server";
 import { RegelFehler } from "./service";
 import { istVerwaltung } from "./access";
 
+/** Relativer Redirect: Host und Port bleiben immer erhalten (auch hinter Proxy oder auf :3000). */
+export function umleitung(ziel: string, status = 303): NextResponse {
+  const pfad = ziel.startsWith("/") && !ziel.startsWith("//") ? ziel : "/";
+  return new NextResponse(null, { status, headers: { Location: pfad } });
+}
+
+export function mitParameter(ziel: string, name: "ok" | "fehler", wert: string): string {
+  const [pfad, query] = ziel.split("?");
+  const params = new URLSearchParams(query);
+  params.set(name, wert);
+  return `${pfad}?${params.toString()}`;
+}
+
 export function sucheZurueck(form: FormData, fallback = "/"): string {
   const raw = form.get("zurueck");
   if (typeof raw !== "string" || !raw.startsWith("/") || raw.startsWith("//")) return fallback;
   return raw;
 }
 
-export async function antwortOderFehler<T>(fn: () => Promise<T> | T, zurueck: string, okMeldung?: string): Promise<NextResponse> {
+export async function antwortOderFehler<T>(
+  fn: () => Promise<T> | T,
+  zurueck: string,
+  okMeldung?: string,
+): Promise<NextResponse> {
   try {
     const ergebnis = await fn();
-    const ziel = typeof ergebnis === "string" && ergebnis.startsWith("/") ? ergebnis : zurueck;
-    const url = new URL(ziel, "http://localhost");
+    let ziel = typeof ergebnis === "string" && ergebnis.startsWith("/") ? ergebnis : zurueck;
     const meldung = typeof ergebnis === "string" && !ergebnis.startsWith("/") ? ergebnis : okMeldung;
-    if (meldung) url.searchParams.set("ok", meldung);
-    return NextResponse.redirect(url, { status: 303 });
+    if (meldung) ziel = mitParameter(ziel, "ok", meldung);
+    return umleitung(ziel);
   } catch (e) {
     if (e instanceof RegelFehler) {
-      const url = new URL(zurueck, "http://localhost");
-      url.searchParams.set("fehler", e.message);
-      return NextResponse.redirect(url, { status: 303 });
+      return umleitung(mitParameter(zurueck, "fehler", e.message));
     }
     throw e;
   }

@@ -87,6 +87,16 @@ describe("Durchspiel der fünf Abläufe über HTTP", () => {
   let wasserId = 0;
   let neuErstelltId = 0;
 
+  it("0. Redirects sind relativ und behalten damit Host und Port (kein Sprung auf http://localhost)", async () => {
+    const wechsel = await post("/api/rolle", { rolle: "verwaltung", mieter: "Lena Krüger", zurueck: "/" }, MIETER_KRUEGER);
+    expect(wechsel.status).toBe(303);
+    expect(location(wechsel)).toBe("/");
+    const formular = await post(`/api/meldungen/${1}/status`, { zurueck: "/meldungen/1" }, VERWALTUNG);
+    expect(formular.status).toBe(303);
+    expect(location(formular).startsWith("/meldungen/1")).toBe(true);
+    expect(location(formular)).not.toMatch(/^https?:\/\//);
+  });
+
   it("1. richtet sich nach README ein: Import, Dashboard-Reihenfolge und Idempotenz", async () => {
     const roh = JSON.parse(fs.readFileSync(path.join(process.cwd(), "nachrichten.json"), "utf8"));
     const import1 = await fetch(BASE + "/api/import", {

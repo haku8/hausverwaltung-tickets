@@ -43,7 +43,7 @@ npm install
 npm run setup          # prisma generate + db push + seed aus nachrichten.json
 npm run dev            # http://localhost:3000
 npm run build          # vor Integrationstest und Produktionsstart
-npm test               # 24 Tests, inkl. HTTP-Durchspiel gegen prisma/test.db
+npm test               # 25 Tests, inkl. HTTP-Durchspiel gegen prisma/test.db
 npm run import -- <datei.json>
 ```
 
