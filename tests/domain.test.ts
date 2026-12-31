@@ -1,11 +1,6 @@
-import { describe, expect, it } from "vitest";
-import {
-  freigabeBlockiert,
-  prioritaet,
-  statusWechselErlaubt,
-  type MeldungRegelSicht,
-} from "../src/lib/domain";
-import { darfMeldungSehen, sichtbareKommentare, sichtbareMeldung } from "../src/lib/access";
+import {describe, expect, it} from "vitest";
+import {freigabeBlockiert, type MeldungRegelSicht, prioritaet, statusWechselErlaubt,} from "../src/lib/domain";
+import {darfMeldungSehen, sichtbareKommentare, sichtbareMeldung} from "../src/lib/access";
 
 const basis = (overrides: Partial<MeldungRegelSicht> = {}): MeldungRegelSicht => ({
   status: "Neu",
